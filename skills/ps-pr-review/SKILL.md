@@ -1,5 +1,5 @@
 ---
-name: pr-review
+name: ps-pr-review
 description: >-
   Review a pull request or diff with the imported code-review-and-quality and
   security-and-hardening skills (addyosmani/agent-skills 0.6.19). Use when
@@ -91,8 +91,8 @@ SHA. Name that SHA next to the result.
 
 ### Draft
 
-Write `pr-review-{owner}-{repo}-{N}.md` in the working directory (for a pasted
-diff, `pr-review-diff.md`). Use this shape:
+Write `ps-pr-review-{owner}-{repo}-{N}.md` in the working directory (for a pasted
+diff, `ps-pr-review-diff.md`). Use this shape:
 
 ```markdown
 # PR review — {owner}/{repo}#{N}
@@ -139,7 +139,7 @@ On yes, confirm the head SHA is unchanged. Event:
 "Post" alone is never `APPROVE`. If the API rejects `REQUEST_CHANGES`, repost
 once as `COMMENT` and say so.
 
-Write `pr-review-{owner}-{repo}-{N}.review.json`:
+Write `ps-pr-review-{owner}-{repo}-{N}.review.json`:
 
 ```json
 {
@@ -162,7 +162,7 @@ file and `LEFT` for a deleted line. Move any other finding into `body`.
 
 ```bash
 gh api --method POST "repos/{owner}/{repo}/pulls/{N}/reviews" \
-  --input pr-review-{owner}-{repo}-{N}.review.json
+  --input ps-pr-review-{owner}-{repo}-{N}.review.json
 ```
 
 If GitHub says a comment line is not part of the diff, move that comment into

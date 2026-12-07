@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Copy pr-review, egm-review-loop, and egm-resolve into a Cursor skills directory.
+# Copy ps-pr-review, ps-review-loop, and ps-resolve into a Cursor skills directory.
 set -euo pipefail
 
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/skills"
-SKILLS=(pr-review egm-review-loop egm-resolve)
+SKILLS=(ps-pr-review ps-review-loop ps-resolve)
 
 usage() {
   cat <<'EOF'
 Usage: scripts/install-cursor-skills.sh [--dest DIR | --project REPO]
 
-Copies pr-review, egm-review-loop, and egm-resolve. Replaces only those three
+Copies ps-pr-review, ps-review-loop, and ps-resolve. Replaces only those three
 directory names. Does not symlink.
 
 Destination, in order:

@@ -1,12 +1,12 @@
 ---
-name: egm-resolve
+name: ps-resolve
 license: Apache-2.0
 disable-model-invocation: true
 description: >-
   The Elephant resolution skill. Ingests flat deficiency reports from
   concurrent Goldfish reviewers, writes goldfish_review_report.md, stops for
   a human choice, and applies automated fixes for PROPOSE FIX items the user
-  accepts. Use when asked to resolve findings or when egm-review-loop hands
+  accepts. Use when asked to resolve findings or when ps-review-loop hands
   off a FindingsList.
 ---
 
@@ -189,6 +189,6 @@ Interpret the user's action/response as follows:
 1.  **Re-verify Lines**: If changes were made to `TargetFile`, verify that the
     file remains structurally coherent and valid markdown.
 2.  Mark the report as resolved (add a `Status: resolved` line at the top).
-3.  **Handoff**: Exit cleanly back to the caller (such as `egm-review-loop`)
+3.  **Handoff**: Exit cleanly back to the caller (such as `ps-review-loop`)
     with the count of accepted fixes, contested items, escalated items,
     declined items, and remaining unaddressed issues.

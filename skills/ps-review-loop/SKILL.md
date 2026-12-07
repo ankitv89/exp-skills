@@ -1,12 +1,12 @@
 ---
-name: egm-review-loop
+name: ps-review-loop
 license: Apache-2.0
 disable-model-invocation: true
 description: >-
   Reviews an implementation plan with the Elephant-Goldfish review loop.
   Spawns fresh read-only reviewers against the readiness standard, then hands
-  findings to egm-resolve and applies approved fixes. Use when reviewing an
-  implementation plan, a tech design, or when the user runs /egm-review-loop.
+  findings to ps-resolve and applies approved fixes. Use when reviewing an
+  implementation plan, a tech design, or when the user runs /ps-review-loop.
 ---
 
 # Goldfish Review: Loop (Orchestration Driver)
@@ -160,11 +160,11 @@ file` mode is specified, confirm full-file line bounds).
 #### 2.3 Aggregated Resolution Hand-off
 
 1.  Pass `TargetFile`, the active line range, and the aggregated `FindingsList`
-    to the **`egm-resolve`** workflow. Follow that skill in this conversation.
+    to the **`ps-resolve`** workflow. Follow that skill in this conversation.
     Do not spawn a subagent for resolve.
 2.  Execute the resolution workflow in the primary Elephant context:
     *   Categorize findings into `CONTEST`, `ESCALATE`, `PROPOSE FIX`, or
-        `DECLINE` as `egm-resolve` specifies.
+        `DECLINE` as `ps-resolve` specifies.
     *   Save `goldfish_review_report.md` with your file-writing tool.
     *   Present the interactive decision gate (Auto accept, Continue, Interactive
         breakdown).
@@ -198,7 +198,7 @@ continue past the cap, or return the document to drafting.
 
 **Crucial Turn-Taking Requirement**: After the resolution phase finishes for a
 given round, the loop driver **MUST respect the turn-taking checkpoint in
-`egm-resolve`**. The driver must remain idle across human turns,
+`ps-resolve`**. The driver must remain idle across human turns,
 only looping back to Step 2.1 when the user explicitly confirms they wish to run
 another round of review.
 
